@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blessing Timothy Adama | Writer & Storyteller</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --deep: #1a1208;
+    --warm: #2d1f0a;
+    --cream: #f5efe4;
+    --text: #3a2e1e;
+    --light: #f9f4eb;
+    --accent: #8B4513;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.4rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(26,18,8,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 60%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 1.8rem;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    max-width: 480px;
+    line-height: 1.8;
+    opacity: 0;
+    color: rgba(245,239,228,0.7);
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 2.8rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+  }
+  .btn:hover { background: var(--gold); color: var(--deep); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.4;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bob 2s ease-in-out infinite;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: var(--cream);
+    display: block;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .about-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+  }
+
+  .about-left h2 span { color: var(--gold); font-style: italic; }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 1.8rem 0;
+  }
+
+  .about-right p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: rgba(245,239,228,0.78);
+    margin-bottom: 1.2rem;
+  }
+
+  .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .skill-pill {
+    padding: 0.35rem 1rem;
+    border: 1px solid rgba(201,168,76,0.35);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    border-radius: 100px;
+  }
+
+  /* ── WORK SECTION ── */
+  .work {
+    padding: 5rem 2rem;
+    background: rgba(201,168,76,0.03);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-header .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+  }
+
+  .section-header h2 em { color: var(--gold); font-style: italic; }
+
+  /* ── CARDS ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: pointer;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .card:hover::before { transform: scaleX(1); }
+
+  .card-type {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .card-excerpt {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: rgba(245,239,228,0.68);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Modal */
+  .card-full {
+    display: none;
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: rgba(245,239,228,0.72);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding-top: 1.2rem;
+    margin-top: 0.5rem;
+    white-space: pre-line;
+  }
+
+  .card.open .card-full { display: block; }
+
+  .read-more {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: opacity 0.2s;
+  }
+  .read-more:hover { opacity: 0.7; }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .service-list {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .service-item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    align-items: start;
+  }
+
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    padding-top: 0.2rem;
+  }
+
+  .service-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-item p {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: rgba(245,239,228,0.65);
+  }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial {
+    padding: 5rem 2rem;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 65%);
+  }
+
+  .testimonial blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 1.9rem);
+    font-style: italic;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+    color: var(--cream);
+  }
+
+  .testimonial blockquote::before { content: '\201C'; color: var(--gold); font-size: 3rem; line-height: 0; vertical-align: -0.4em; margin-right: 0.1em; }
+  .testimonial blockquote::after  { content: '\201D'; color: var(--gold); font-size: 3rem; line-height: 0; vertical-align: -0.4em; margin-left: 0.1em; }
+
+  .testimonial-attr {
+    margin-top: 1.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 6rem 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin-bottom: 1rem;
+  }
+
+  .contact h2 em { color: var(--gold); font-style: italic; }
+
+  .contact p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(245,239,228,0.65);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .contact-link:hover { background: var(--gold); color: var(--deep); border-color: var(--gold); }
+  .contact-link.primary { background: var(--gold); color: var(--deep); border-color: var(--gold); }
+  .contact-link.primary:hover { background: transparent; color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    font-size: 0.75rem;
+    color: rgba(245,239,228,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .about { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Blessing T. Adama</div>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">Content Writer · Scriptwriter · Storyteller · Versatile Creative</p>
+  <h1>Words that<br><em>move people.</em></h1>
+  <p class="hero-sub">From romance to faith, business to motivation — I write stories and content that make your audience feel something, remember something, and do something.</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn">See My Work</a>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <p class="about-label">About Me</p>
+    <h2>The writer<br>behind the <span>story.</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="about-right">
+    <p>I'm Blessing Timothy Adama — a Content Writer, Scriptwriter, and Virtual Assistant based in Ado-Ekiti, Nigeria. I help brands, creators, and businesses communicate with clarity, emotion, and purpose.</p>
+    <p>I write across genres and tones — romance, faith, motivation, business, and beyond. Whether it's a brand story, a video script, a social media series, or an inspirational piece — I write words that connect, convert, and leave a mark.</p>
+    <p>No two clients are the same, and neither is any piece I write. My superpower is adapting to your voice while making your message unforgettable.</p>
+    <div class="skills-row">
+      <span class="skill-pill">Story Writing</span>
+      <span class="skill-pill">Script Writing</span>
+      <span class="skill-pill">Romance & Relationships</span>
+      <span class="skill-pill">Faith & Inspiration</span>
+      <span class="skill-pill">Motivational Content</span>
+      <span class="skill-pill">Business Storytelling</span>
+      <span class="skill-pill">Social Media Content</span>
+      <span class="skill-pill">Customer Support</span>
+      <span class="skill-pill">Virtual Assistance</span>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="section-header">
+    <p class="label">Portfolio</p>
+    <h2>Selected <em>Writing Samples</em></h2>
+  </div>
+
+  <div class="cards">
+
+    <!-- Card 1: Romance -->
+    <div class="card" onclick="toggleCard(this)">
+      <p class="card-type">Story Writing · Romance & Relationships</p>
+      <h3>When He Came Back</h3>
+      <p class="card-excerpt">A romance short story about second chances, unspoken feelings, and the moment you realise some people were never really gone — they were just waiting for the right time.</p>
+      <button class="read-more">Read Excerpt ↓</button>
+      <div class="card-full">She saw him before he saw her.
+
+That was the only advantage she had — about three seconds to decide whether to walk out or pretend she hadn't seen him at all.
+
+She stayed.
+
+Adaeze had spent two years convincing herself that she was over Kelechi. That the late-night conversations, the way he laughed with his whole chest, the arguments that somehow always ended with them talking until 3am — that all of that was just a chapter she had closed.
+
+She had believed herself too. Until now.
+
+He turned.
+
+Their eyes met across the room the way eyes only meet in stories people don't believe until it happens to them.
+
+He smiled — slow and careful, like he wasn't sure he had the right to.
+
+"Adaeze."
+
+Just her name. That was all.
+
+But the way he said it — like he had been saving it — made her chest do something she wasn't prepared for.
+
+She took a breath.
+
+"Kelechi."
+
+A pause. A whole conversation held inside a silence.
+
+Then he walked toward her.
+
+And she let him.
+      </div>
+    </div>
+
+    <!-- Card 2: Faith Script -->
+    <div class="card" onclick="toggleCard(this)">
+      <p class="card-type">Script Writing · Faith & Motivational</p>
+      <h3>Not Yet Broken</h3>
+      <p class="card-excerpt">A motivational video script for a faith-based content creator — built to encourage people in seasons of silence, doubt, and waiting, and remind them their story is not over.</p>
+      <button class="read-more">Read Excerpt ↓</button>
+      <div class="card-full">[OPEN on a quiet room. Morning light. A person sitting at a table, head bowed, hands around a cup of tea that has gone cold.]
+
+VOICEOVER:
+There are seasons that don't make sense while you're in them.
+
+You prayed. You believed. You did everything right.
+
+And still — silence.
+
+[CUT TO: Empty journal pages. An unanswered phone. A door that hasn't opened yet.]
+
+VOICEOVER:
+If that is where you are right now — I need you to hear this.
+
+Silence is not the same as abandonment.
+
+Waiting is not the same as being forgotten.
+
+Some of the greatest things God ever built took time that felt unbearable while it was happening.
+
+[CUT TO: Seeds in dark soil. Then — a single green shoot breaking through.]
+
+VOICEOVER:
+You are not behind.
+You are not broken.
+You are not the exception to every promise you have believed.
+
+You are in the process.
+
+And the process — as uncomfortable as it feels — is not punishment.
+
+It is preparation.
+
+[SLOW FADE. Text on screen:]
+"Hold on. Your season is coming."
+      </div>
+    </div>
+
+    <!-- Card 3: Business + Social -->
+    <div class="card" onclick="toggleCard(this)">
+      <p class="card-type">Business Storytelling · Social Media Content</p>
+      <h3>Brand Stories & Caption Pack</h3>
+      <p class="card-excerpt">Business storytelling and social media captions for an entrepreneur, a life coach, and a lifestyle brand. Different industries, different tones — same standard of quality.</p>
+      <button class="read-more">Read Samples ↓</button>
+      <div class="card-full">— ENTREPRENEUR BRAND STORY —
+Three years ago, I started this business from a rented room with ₦15,000 and a phone that kept freezing.
+
+No investor. No mentor. No blueprint.
+
+Just a skill, a belief, and an embarrassing amount of stubbornness.
+
+Today we've served over 200 clients across 6 countries.
+
+I'm not sharing this to impress you.
+
+I'm sharing it because somewhere out there, someone is sitting in their own rented room wondering if it's worth it.
+
+It is. Keep going.
+
+——
+
+— LIFE COACH CAPTION —
+The version of you that's struggling right now is not your final form.
+
+She is the version being refined.
+
+Stop being ashamed of the process. The people who look "overnight successful" to you? They have a whole private journal of hard seasons they never posted about.
+
+Your comeback is being written. Trust it. 💛
+
+#MindsetShift #PersonalDevelopment #GrowthJourney
+
+——
+
+— LIFESTYLE BRAND CAPTION —
+Self-care is not a reward for when you've finished everything.
+
+It is part of how you finish everything.
+
+Protect your peace like it's the most important thing on your to-do list.
+
+Because it is. 🕯️
+
+#SelfCare #LifestyleBrand #WellnessDaily
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header" style="text-align:left;">
+    <p class="label">What I Offer</p>
+    <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.5rem);">Services that <em style="color:var(--gold);font-style:italic;">deliver results</em></h2>
+  </div>
+  <div class="service-list">
+    <div class="service-item">
+      <span class="service-num">01</span>
+      <div>
+        <h4>Script Writing</h4>
+        <p>Short films, YouTube videos, brand videos, and reels. I write scripts that are structured, emotional, and tailored to your audience — not a template.</p>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-num">02</span>
+      <div>
+        <h4>Story Writing & Creative Content</h4>
+        <p>Romance, faith, motivation, drama — I write original stories and creative content across genres, tailored to your audience and purpose.</p>
+
+The compound is full. Women in wrappers. Men in agbada. Children running between legs. A celebration — but the air is tight.
+
+MAMA ADAMA (60s, commanding) sits at the centre, fanning herself slowly.
+
+MAMA ADAMA
+
+    <div class="service-item">
+      <span class="service-num">03</span>
+      <div>
+        <h4>Social Media Content</h4>
+        <p>Captions, LinkedIn posts, Twitter threads, and content series that grow your audience and make people stop scrolling.</p>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-num">04</span>
+      <div>
+        <h4>Virtual Assistance & Customer Support</h4>
+        <p>Email management, scheduling, inbox handling, and customer communication — handled with professionalism and care.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <blockquote>This is exactly what I wanted. You understood my story better than I explained it.</blockquote>
+  <p class="testimonial-attr">— Client, Video Script Project</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="about-label" style="margin-bottom:0.8rem;">Let's Work Together</p>
+  <h2>Ready to tell your <em>story?</em></h2>
+  <p>Whether you have a full brief or just a feeling — reach out. I'd love to hear what you're building and figure out how I can help you say it the right way.</p>
+  <div class="contact-links">
+    <a href="/cdn-cgi/l/email-protection#acd8c5c1c3d8c4d5cec0c9dfdfc5c2cbcdc8cdc1cdeccbc1cdc5c082cfc3c1" class="contact-link primary">✉ Email Me</a>
+    <a href="https://www.linkedin.com/in/blessing-timothy-adama" class="contact-link" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Blessing Timothy Adama</span> · Content Writer · Scriptwriter · Storyteller</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  function toggleCard(card) {
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.card').forEach(c => {
+      c.classList.remove('open');
+      const btn = c.querySelector('.read-more');
+      if (btn) btn.textContent = 'Read Excerpt ↓';
+    });
+    if (!isOpen) {
+      card.classList.add('open');
+      const btn = card.querySelector('.read-more');
+      if (btn) btn.textContent = 'Close ↑';
+    }
+  }
+
+  // Subtle fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .service-item, .about').forEach(el => {
+    el.style.opacity = '0';
+    el.sty
